@@ -3,6 +3,7 @@
 
 # Path to your oh-my-zsh installation.
 export ZSH="$HOME/.oh-my-zsh"
+source $ZSH/oh-my-zsh.sh
 
 # Set name of the theme to load --- if set to "random", it will
 # load a random theme each time oh-my-zsh is loaded, in which case,
@@ -70,9 +71,8 @@ export ZSH="$HOME/.oh-my-zsh"
 # Custom plugins may be added to $ZSH_CUSTOM/plugins/
 # Example format: plugins=(rails git textmate ruby lighthouse)
 # Add wisely, as too many plugins slow down shell startup.
-plugins=(git zsh-autosuggestions zsh-syntax-highlighting)
 
-source $ZSH/oh-my-zsh.sh
+plugins=(git macos vscode sudo zsh-autosuggestions zsh-syntax-highlighting)
 
 clear-scrollback-and-screen () {
   zle clear-screen
@@ -90,11 +90,11 @@ bindkey -v '^L' clear-scrollback-and-screen
 # export LANG=en_US.UTF-8
 
 # Preferred editor for local and remote sessions
-# if [[ -n $SSH_CONNECTION ]]; then
-#   export EDITOR='vim'
-# else
-#   export EDITOR='mvim'
-# fi
+if [[ -n $SSH_CONNECTION ]]; then
+  export EDITOR='vim'
+else
+  export EDITOR='nvim'
+fi
 
 # Compilation flags
 # export ARCHFLAGS="-arch x86_64"
@@ -108,7 +108,7 @@ bindkey -v '^L' clear-scrollback-and-screen
 # alias zshconfig="mate ~/.zshrc"
 # alias ohmyzsh="mate ~/.oh-my-zsh"
 
-alias art="php artisan"
+alias pa="php artisan"
 
 alias la=tree
 alias cat=bat
@@ -129,25 +129,23 @@ alias ga='git add -p'
 alias gcoall='git checkout -- .'
 alias gr='git remote'
 alias gre='git reset'
-
+alias c='claude'
+alias co='code'
+alias q='cd ~/Herd'
 
 if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
   source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
 fi
-
-ZSH_THEME="agnoster"
-DISABLE_UPDATE_PROMPT="true"
-DISABLE_AUTO_TITLE="true"
-ENABLE_CORRECTION="true"
-export ZSH="/Users/cube/.oh-my-zsh"
+#
+# ZSH_THEME="agnoster"
+# DISABLE_UPDATE_PROMPT="true"
+# DISABLE_AUTO_TITLE="true"
+# ENABLE_CORRECTION="true"
 
 zstyle :omz:plugins:iterm2 shell-integration yes
-source $ZSH/oh-my-zsh.sh
-plugins=( git macos vscode sudo zsh-autosuggestions zsh-syntax-highlighting )
+# source $ZSH/oh-my-zsh.sh
 
 eval "$(starship init zsh)"
-export STARSHIP_CONFIG=~/.config/starship/starship.toml
-
 
 # Herd injected NVM configuration
 export NVM_DIR="/Users/cube/Library/Application Support/Herd/config/nvm"
@@ -173,10 +171,8 @@ export HERD_PHP_82_INI_SCAN_DIR="/Users/cube/Library/Application Support/Herd/co
 # Herd injected PHP 8.1 configuration.
 export HERD_PHP_81_INI_SCAN_DIR="/Users/cube/Library/Application Support/Herd/config/php/81/"
 
-test -e "${HOME}/.iterm2_shell_integration.zsh" && source "${HOME}/.iterm2_shell_integration.zsh" || true
 
-
-[ -f ~/.fzf.zsh ] && source ~/.fzf.zsh
+eval "$(fzf --zsh)"
 alias tmux-session="~/tmux-sessionizer.sh"
 
 # bun completions
@@ -188,3 +184,22 @@ export PATH="$BUN_INSTALL/bin:$PATH"
 
 # Created by `pipx` on 2025-04-16 14:00:57
 export PATH="$PATH:/Users/cube/config/.local/bin"
+
+
+# Herd injected PHP 8.4 configuration.
+export HERD_PHP_84_INI_SCAN_DIR="/Users/cube/Library/Application Support/Herd/config/php/84/"
+
+
+# Herd injected PHP 8.5 configuration.
+export HERD_PHP_85_INI_SCAN_DIR="/Users/cube/Library/Application Support/Herd/config/php/85/"
+
+. "$HOME/.local/bin/env"
+
+
+# Herd injected PHP 7.4 configuration.
+export HERD_PHP_74_INI_SCAN_DIR="/Users/cube/Library/Application Support/Herd/config/php/74/"
+
+
+# Herd injected PHP 8.0 configuration.
+export HERD_PHP_80_INI_SCAN_DIR="/Users/cube/Library/Application Support/Herd/config/php/80/"
+export GITLAB_TOKEN=glpat-VuK5R7Lf9nCGevhL0yzosW86MQp1OmU3CA.01.0y0opzvh2

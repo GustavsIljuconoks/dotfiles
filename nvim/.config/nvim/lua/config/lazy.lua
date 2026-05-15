@@ -19,4 +19,3 @@ require("lazy").setup({
   defaults = { lazy = false, version = false },
   performance = { rtp = { disabled_plugins = { "gzip", "tarPlugin", "tohtml", "tutor", "zipPlugin" } } },
 })
-
