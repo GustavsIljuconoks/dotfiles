@@ -16,9 +16,6 @@ map("n", "<leader>sx", ":close<CR>", { desc = "Close split" })
 map("n", "<S-l>", ":bnext<CR>", { desc = "Next buffer" })
 map("n", "<S-h>", ":bprevious<CR>", { desc = "Previous buffer" })
 
--- Clear search highlights
-map("n", "<leader>h", ":nohlsearch<CR>", { desc = "Clear search highlights" })
-
 -- Move selected text up/down
 map("v", "J", ":m '>+1<CR>gv=gv", { desc = "Move line down" })
 map("v", "K", ":m '<-2<CR>gv=gv", { desc = "Move line up" })

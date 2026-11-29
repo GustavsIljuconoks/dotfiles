@@ -30,15 +30,6 @@ return {
       "rust",
       "go",
     },
-    incremental_selection = {
-      enable = true,
-      keymaps = {
-        init_selection = "<C-o",
-        node_incremental = "<C-o>",
-        scope_incremental = false,
-        node_decremental = "<bs>",
-      },
-    },
     textobjects = {
       move = {
         enable = true,

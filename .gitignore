@@ -5,4 +5,5 @@ zed/
 op/
 .DS_Store
 
-.DS_Store
+# Machine-specific zsh overrides
+zsh/.config/zsh/local.zsh

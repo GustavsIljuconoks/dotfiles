@@ -1,0 +1,3 @@
+# Rules for markdownlint-cli2, passed from lua/plugins/lint.lua.
+# https://github.com/DavidAnson/markdownlint/blob/main/doc/Rules.md
+MD013: false # line length

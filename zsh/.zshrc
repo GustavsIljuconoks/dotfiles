@@ -1,205 +1,25 @@
-# If you come from bash you might have to change your $PATH.
-# export PATH=$HOME/bin:/usr/local/bin:$PATH
-
-# Path to your oh-my-zsh installation.
-export ZSH="$HOME/.oh-my-zsh"
-source $ZSH/oh-my-zsh.sh
-
-# Set name of the theme to load --- if set to "random", it will
-# load a random theme each time oh-my-zsh is loaded, in which case,
-# to know which specific one was loaded, run: echo $RANDOM_THEME
-# See https://github.com/ohmyzsh/ohmyzsh/wiki/Themes
-# ZSH_THEME="robbyrussell"
-
-# Set list of themes to pick from when loading at random
-# Setting this variable when ZSH_THEME=random will cause zsh to load
-# a theme from this variable instead of looking in $ZSH/themes/
-# If set to an empty array, this variable will have no effect.
-# ZSH_THEME_RANDOM_CANDIDATES=( "robbyrussell" "agnoster" )
-
-# Uncomment the following line to use case-sensitive completion.
-# CASE_SENSITIVE="true"
-
-# Uncomment the following line to use hyphen-insensitive completion.
-# Case-sensitive completion must be off. _ and - will be interchangeable.
-# HYPHEN_INSENSITIVE="true"
-
-# Uncomment one of the following lines to change the auto-update behavior
-# zstyle ':omz:update' mode disabled  # disable automatic updates
-# zstyle ':omz:update' mode auto      # update automatically without asking
-# zstyle ':omz:update' mode reminder  # just remind me to update when it's time
-
-# Uncomment the following line to change how often to auto-update (in days).
-# zstyle ':omz:update' frequency 13
-
-# Uncomment the following line if pasting URLs and other text is messed up.
-# DISABLE_MAGIC_FUNCTIONS="true"
-
-# Uncomment the following line to disable colors in ls.
-# DISABLE_LS_COLORS="true"
-
-# Uncomment the following line to disable auto-setting terminal title.
-# DISABLE_AUTO_TITLE="true"
-
-# Uncomment the following line to enable command auto-correction.
-# ENABLE_CORRECTION="true"
-
-# Uncomment the following line to display red dots whilst waiting for completion.
-# You can also set it to another string to have that shown instead of the default red dots.
-# e.g. COMPLETION_WAITING_DOTS="%F{yellow}waiting...%f"
-# Caution: this setting can cause issues with multiline prompts in zsh < 5.7.1 (see #5765)
-# COMPLETION_WAITING_DOTS="true"
-
-# Uncomment the following line if you want to disable marking untracked files
-# under VCS as dirty. This makes repository status check for large repositories
-# much, much faster.
-# DISABLE_UNTRACKED_FILES_DIRTY="true"
-
-# Uncomment the following line if you want to change the command execution time
-# stamp shown in the history command output.
-# You can set one of the optional three formats:
-# "mm/dd/yyyy"|"dd.mm.yyyy"|"yyyy-mm-dd"
-# or set a custom format using the strftime function format specifications,
-# see 'man strftime' for details.
-# HIST_STAMPS="mm/dd/yyyy"
-
-# Would you like to use another custom folder than $ZSH/custom?
-# ZSH_CUSTOM=/path/to/new-custom-folder
-
-# Which plugins would you like to load?
-# Standard plugins can be found in $ZSH/plugins/
-# Custom plugins may be added to $ZSH_CUSTOM/plugins/
-# Example format: plugins=(rails git textmate ruby lighthouse)
-# Add wisely, as too many plugins slow down shell startup.
-
-plugins=(git macos vscode sudo zsh-autosuggestions zsh-syntax-highlighting)
-
-clear-scrollback-and-screen () {
-  zle clear-screen
-  tmux clear-history
-}
-
-zle -N clear-scrollback-and-screen
-bindkey -v '^L' clear-scrollback-and-screen
-
-# User configuration
-
-# export MANPATH="/usr/local/man:$MANPATH"
-
-# You may need to manually set your language environment
-# export LANG=en_US.UTF-8
-
-# Preferred editor for local and remote sessions
-if [[ -n $SSH_CONNECTION ]]; then
-  export EDITOR='vim'
-else
-  export EDITOR='nvim'
-fi
-
-# Compilation flags
-# export ARCHFLAGS="-arch x86_64"
-
-# Set personal aliases, overriding those provided by oh-my-zsh libs,
-# plugins, and themes. Aliases can be placed here, though oh-my-zsh
-# users are encouraged to define aliases within the ZSH_CUSTOM folder.
-# For a full list of active aliases, run `alias`.
+# Entry point. Stow links this to ~/.zshrc; the modules live in ~/.config/zsh
+# (also stowed). Everything is split into modules; load order is explicit on purpose.
 #
-# Example aliases
-# alias zshconfig="mate ~/.zshrc"
-# alias ohmyzsh="mate ~/.oh-my-zsh"
+#   env.zsh          environment variables + PATH
+#   os/<os>.zsh      per-OS tweaks (darwin.zsh, linux.zsh) - runs before oh-my-zsh
+#   omz.zsh          oh-my-zsh settings, plugins, load
+#   keybindings.zsh  zle widgets + key bindings
+#   aliases.zsh      aliases
+#   tools.zsh        prompt (starship), fzf, bun, nvm
+#   local.zsh        machine-specific, NOT tracked in git
 
-alias pa="php artisan"
+ZDOT="${XDG_CONFIG_HOME:-$HOME/.config}/zsh"
 
-alias la=tree
-alias cat=bat
-alias fb=fzf --preview "bat --color=always --style=numbers --line-range=:500 {}"
-
-# Git
-alias gc="git commit -m"
-alias gca="git commit -a -m"
-alias gp="git push origin HEAD"
-alias gpu="git pull origin"
-alias gst="git status"
-alias gdiff="git diff"
-alias gco="git checkout"
-alias gb='git branch'
-alias gba='git branch -a'
-alias gadd='git add'
-alias ga='git add -p'
-alias gcoall='git checkout -- .'
-alias gr='git remote'
-alias gre='git reset'
-alias c='claude'
-alias co='code'
-alias q='cd ~/Herd'
-
-if [[ -r "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh" ]]; then
-  source "${XDG_CACHE_HOME:-$HOME/.cache}/p10k-instant-prompt-${(%):-%n}.zsh"
-fi
-#
-# ZSH_THEME="agnoster"
-# DISABLE_UPDATE_PROMPT="true"
-# DISABLE_AUTO_TITLE="true"
-# ENABLE_CORRECTION="true"
-
-zstyle :omz:plugins:iterm2 shell-integration yes
-# source $ZSH/oh-my-zsh.sh
-
-eval "$(starship init zsh)"
-
-# Herd injected NVM configuration
-export NVM_DIR="/Users/cube/Library/Application Support/Herd/config/nvm"
-[ -s "$NVM_DIR/nvm.sh" ] && \. "$NVM_DIR/nvm.sh"  # This loads nvm
-
-[[ -f "/Applications/Herd.app/Contents/Resources/config/shell/zshrc.zsh" ]] && builtin source "/Applications/Herd.app/Contents/Resources/config/shell/zshrc.zsh"
-
-# Import code to cli
-export PATH="$PATH:/Applications/Visual Studio Code.app/Contents/Resources/app/bin"
-
-# Herd injected PHP binary.
-export PATH="/Users/cube/Library/Application Support/Herd/bin/":$PATH
-
-
-# Herd injected PHP 8.3 configuration.
-export HERD_PHP_83_INI_SCAN_DIR="/Users/cube/Library/Application Support/Herd/config/php/83/"
-
-
-# Herd injected PHP 8.2 configuration.
-export HERD_PHP_82_INI_SCAN_DIR="/Users/cube/Library/Application Support/Herd/config/php/82/"
-
-
-# Herd injected PHP 8.1 configuration.
-export HERD_PHP_81_INI_SCAN_DIR="/Users/cube/Library/Application Support/Herd/config/php/81/"
-
-
-eval "$(fzf --zsh)"
-alias tmux-session="~/tmux-sessionizer.sh"
-
-# bun completions
-[ -s "/Users/cube/.bun/_bun" ] && source "/Users/cube/.bun/_bun"
-
-# bun
-export BUN_INSTALL="$HOME/.bun"
-export PATH="$BUN_INSTALL/bin:$PATH"
-
-# Created by `pipx` on 2025-04-16 14:00:57
-export PATH="$PATH:/Users/cube/config/.local/bin"
-
-
-# Herd injected PHP 8.4 configuration.
-export HERD_PHP_84_INI_SCAN_DIR="/Users/cube/Library/Application Support/Herd/config/php/84/"
-
-
-# Herd injected PHP 8.5 configuration.
-export HERD_PHP_85_INI_SCAN_DIR="/Users/cube/Library/Application Support/Herd/config/php/85/"
-
-. "$HOME/.local/bin/env"
-
-
-# Herd injected PHP 7.4 configuration.
-export HERD_PHP_74_INI_SCAN_DIR="/Users/cube/Library/Application Support/Herd/config/php/74/"
-
-
-# Herd injected PHP 8.0 configuration.
-export HERD_PHP_80_INI_SCAN_DIR="/Users/cube/Library/Application Support/Herd/config/php/80/"
-export GITLAB_TOKEN=glpat-VuK5R7Lf9nCGevhL0yzosW86MQp1OmU3CA.01.0y0opzvh2
+# Plain top-level `source` on purpose: sourcing through a helper function would
+# make `typeset`/`local` declarations (and oh-my-zsh internals) function-scoped.
+source "$ZDOT/env.zsh"
+case "$OSTYPE" in
+  darwin*) source "$ZDOT/os/darwin.zsh" ;;
+  linux*)  source "$ZDOT/os/linux.zsh" ;;
+esac
+source "$ZDOT/omz.zsh"
+source "$ZDOT/keybindings.zsh"
+source "$ZDOT/aliases.zsh"
+source "$ZDOT/tools.zsh"
+[[ -r "$ZDOT/local.zsh" ]] && source "$ZDOT/local.zsh"

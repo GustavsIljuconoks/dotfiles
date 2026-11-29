@@ -1,47 +1,37 @@
+-- Keymaps live in `keys` (not inside `config`) so lazy.nvim creates them at startup
+-- and loads the plugin on first use. Defining them in `config` meant they did not
+-- exist until the plugin had already been loaded some other way.
 return {
   {
     "nvim-telescope/telescope.nvim",
-    dependencies = { "nvim-lua/plenary.nvim" }, -- Required for Telescope
-    cmd = "Telescope", -- Ensures it loads when running `:Telescope`
-    config = function()
-      require("telescope")
-      local telescope = require("telescope")
-      local builtin = require("telescope.builtin")
-      telescope.setup({})
-
-      -- Set keymaps
-      vim.keymap.set("n", "<leader>ff", builtin.find_files, { desc = "Find Files" })
-      vim.keymap.set("n", "<leader>fg", builtin.live_grep, { desc = "Live Grep" })
-      vim.keymap.set("n", "<leader>fb", builtin.buffers, { desc = "Find Buffers" })
-      vim.keymap.set("n", "<leader>fh", builtin.help_tags, { desc = "Find Help" })
-    end,
+    dependencies = { "nvim-lua/plenary.nvim" },
+    cmd = "Telescope",
+    keys = {
+      { "<leader>ff", function() require("telescope.builtin").find_files() end, desc = "Find Files" },
+      { "<leader>fg", function() require("telescope.builtin").live_grep() end, desc = "Live Grep" },
+      { "<leader>fb", function() require("telescope.builtin").buffers() end, desc = "Find Buffers" },
+      { "<leader>fh", function() require("telescope.builtin").help_tags() end, desc = "Find Help" },
+    },
   },
   {
     "ThePrimeagen/harpoon",
     branch = "harpoon2",
     dependencies = { "nvim-lua/plenary.nvim" },
-    config = function()
+    opts = {},
+    keys = function()
       local harpoon = require("harpoon")
-
-      harpoon:setup()
-      vim.keymap.set("n", "<leader>hh", function()
-        harpoon.ui:toggle_quick_menu(harpoon:list())
-      end, { desc = "[H]arpoon [H]arpoon" })
-      vim.keymap.set("n", "<leader>ha", function()
-        harpoon:list():add()
-      end, { desc = "[H]arpoon [A]dd" })
-      vim.keymap.set("n", "<leader>h1", function()
-        harpoon:list():select(1)
-      end, { desc = "[H]arpoon [1]" })
-      vim.keymap.set("n", "<leader>h2", function()
-        harpoon:list():select(2)
-      end, { desc = "[H]arpoon [2]" })
-      vim.keymap.set("n", "<leader>h3", function()
-        harpoon:list():select(3)
-      end, { desc = "[H]arpoon [3]" })
-      vim.keymap.set("n", "<leader>h4", function()
-        harpoon:list():select(4)
-      end, { desc = "[H]arpoon [4]" })
+      local keys = {
+        { "<leader>hh", function() harpoon.ui:toggle_quick_menu(harpoon:list()) end, desc = "[H]arpoon menu" },
+        { "<leader>ha", function() harpoon:list():add() end, desc = "[H]arpoon [A]dd" },
+      }
+      for i = 1, 4 do
+        keys[#keys + 1] = {
+          "<leader>h" .. i,
+          function() harpoon:list():select(i) end,
+          desc = "[H]arpoon [" .. i .. "]",
+        }
+      end
+      return keys
     end,
   },
 }
