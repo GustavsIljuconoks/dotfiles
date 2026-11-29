@@ -1,6 +1,11 @@
 # Aliases. Loaded after oh-my-zsh, so these override its defaults.
 
 alias art="php artisan"
+alias pa="php artisan"
+alias c=claude
+alias cy="claude --dangerously-skip-permissions"
+alias co=code
+[[ -d ~/Projects ]] && alias q="cd ~/Projects"
 alias la=tree
 
 # bat is called `batcat` on Debian/Ubuntu.

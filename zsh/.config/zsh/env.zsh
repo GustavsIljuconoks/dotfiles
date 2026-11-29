@@ -11,3 +11,10 @@ path=(
 )
 
 export BUN_INSTALL="$HOME/.bun"
+
+# Preferred editor: vim over SSH, nvim locally.
+if [[ -n $SSH_CONNECTION ]]; then
+  export EDITOR=vim
+else
+  export EDITOR=nvim
+fi
